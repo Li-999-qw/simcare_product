@@ -1,0 +1,26 @@
+name: Frontend checks
+on:
+  push:
+    paths: ['front/simcare_front/**', '.github/workflows/frontend.yml']
+  pull_request:
+    paths: ['front/simcare_front/**', '.github/workflows/frontend.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: front/simcare_front
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: front/simcare_front/.nvmrc
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:unit -- --run
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
