@@ -1,4 +1,8 @@
 <script setup>
+import ModelConfigPage from "./ModelConfigPage.vue";
+import AccountPage from "./AccountPage.vue";
+import { useRoute } from "vue-router";
+const route = useRoute();
 import { ref, computed, onMounted, watch } from "vue";
 import router from "../../router";
 import { apiRequest, currentUser, logout } from "../../shared/api/auth-api";
@@ -107,11 +111,23 @@ onMounted(load);
     <div class="layout">
       <aside>
         <strong>管理员工作台</strong>
-        <div class="nav">
+        <router-link
+          to="/admin/reviews"
+          class="admin-link"
+          :class="{ nav: route.path === '/admin/reviews' }"
+        >
           ♧ 注册审核 <em>{{ pending }}</em>
-        </div>
-      </aside>
-      <main>
+        </router-link>
+        <router-link
+          to="/admin/accounts"
+          class="admin-link"
+          :class="{ nav: route.path === '/admin/accounts' }"
+          >♧ 账号管理</router-link
+        >
+      <router-link to="/admin/model-config" class="admin-link" :class="{nav: route.path === '/admin/model-config'}">⚙ 模型配置</router-link></aside>
+      <AccountPage v-if="route.path === '/admin/accounts'" @changed="load" />
+      <ModelConfigPage v-else-if="route.path === '/admin/model-config'" />
+      <main v-else>
         <h1>教师注册审核</h1>
         <p v-if="error" role="alert">{{ error }}</p>
         <div class="panels">
@@ -256,6 +272,16 @@ onMounted(load);
   </div>
 </template>
 <style scoped>
+.admin-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  padding: 9px 14px;
+  margin-top: 6px;
+}
 .review {
   min-height: 100dvh;
   background: #090919;
@@ -328,7 +354,7 @@ onMounted(load);
   background: linear-gradient(#7945db, #5728ba) !important;
 }
 .nav {
-  padding: 9px;
+  padding: 9px 14px;
   border-radius: 7px;
   text-align: center;
 }
@@ -340,7 +366,7 @@ onMounted(load);
   border-radius: 5px;
 }
 .review main {
-  padding: 4.4vh 1.7vw 5vh;
+  padding: 2.6vh 1.7vw 3vh;
   min-width: 0;
 }
 .review h1 {

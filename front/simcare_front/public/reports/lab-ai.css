@@ -1,0 +1,83 @@
+#aiGenerate {
+  color: #6a47b7;
+  background: #f4efff;
+  border-color: #dacbf3;
+}
+.lab-ai-dialog {
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid #dce4eb;
+  border-radius: 16px;
+  padding: 24px;
+  color: #203448;
+  box-shadow: 0 20px 60px #132b4530;
+}
+.lab-ai-dialog::backdrop {
+  background: #112a405c;
+  backdrop-filter: blur(3px);
+}
+.lab-ai-dialog header {
+  margin-bottom: 20px;
+}
+.lab-ai-dialog h2 {
+  font-size: 20px;
+}
+#lab-ai-close {
+  border: 0;
+  font-size: 24px;
+  padding: 0 4px;
+  color: #8493a1;
+}
+.lab-ai-dialog label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.lab-ai-dialog textarea {
+  width: 100%;
+  margin-top: 10px;
+  resize: vertical;
+  min-height: 120px;
+  border: 1px solid #cad7e2;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  line-height: 1.7;
+  color: #203448;
+}
+.lab-ai-dialog textarea:focus {
+  outline: 2px solid #c6b5ed;
+  border-color: #8a69bd;
+}
+.lab-ai-hint {
+  color: #7d8c9c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+#lab-ai-error {
+  color: #a93d48;
+  background: #fff2f2;
+  padding: 10px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+#lab-ai-progress {
+  color: #6a47b7;
+}
+.lab-ai-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+.lab-ai-dialog footer button {
+  min-width: 90px;
+  padding: 10px 18px;
+}
+#lab-ai-submit {
+  background: #7753b9;
+  color: white;
+  border-color: #7753b9;
+}
+.lab-ai-dialog button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}

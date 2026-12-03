@@ -65,9 +65,20 @@ test("teacher dashboard, icon library, upload, student search and membership", a
         studentCount: 1,
       };
       groups.push(data);
-    } else if (path.endsWith("/teaching-groups"))
-      data = { items: groups, total: groups.length, page: 1, size: 5 };
-    else if (path.endsWith("/101"))
+    } else if (path.endsWith("/teaching-groups")) {
+      const number = Number(url.searchParams.get("page"));
+      data = {
+        items: groups.slice((number - 1) * 5, number * 5),
+        total: groups.length,
+        page: number,
+        size: 5,
+      };
+    } else if (path.endsWith("/101") && method === "PUT") {
+      data = Object.assign(
+        groups.find((group) => group.id === "101"),
+        route.request().postDataJSON(),
+      );
+    } else if (path.endsWith("/101"))
       data = {
         ...groups[0],
         studentCount: students.filter((s) => s.joined).length,
@@ -155,4 +166,27 @@ test("teacher dashboard, icon library, upload, student search and membership", a
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBeTruthy();
+  await page.setViewportSize({ width: 1590, height: 990 });
+  for (let i = 0; i < 5; i++)
+    groups.unshift({ ...groups[0], id: String(i), name: "其他教学组" + i });
+  await page.getByRole("button", { name: "搜索教学组", exact: true }).click();
+  await page.getByRole("button", { name: "第2页", exact: true }).click();
+  await expect(page.locator(".group-description h2")).toHaveText(
+    "心血管临床教学组",
+  );
+  await page.getByRole("button", { name: /编辑资料/ }).click();
+  await page.getByRole("dialog").getByLabel("教学组名称").fill("二页编辑验证");
+  await page.getByRole("button", { name: "保存修改", exact: true }).click();
+  await expect(page.locator(".group-description h2")).toHaveText(
+    "二页编辑验证",
+  );
+  await expect(
+    page.getByRole("button", { name: "第2页", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  const listRequest = page.waitForRequest(
+    (req) =>
+      req.url().includes("/students?") && !req.url().includes("membersOnly"),
+  );
+  await page.getByRole("button", { name: "＋ 添加学员" }).click();
+  expect((await listRequest).url()).toContain("/teaching-groups/101/students?");
 });

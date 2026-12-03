@@ -16,6 +16,7 @@ public class LoginInterceptor implements HandlerInterceptor {
         Claims claims = tokens.verify(request.getHeader("Authorization"));
         User user = users.byId(Long.parseLong(claims.getSubject()));
         if (user == null || user.deleted || !user.loginAllowed()) throw TokenService.denied();
+        tokens.verifyCredential(claims, user.passwordHash);
         request.setAttribute("currentUser", user);
         request.setAttribute("currentClaims", claims);
         return true;

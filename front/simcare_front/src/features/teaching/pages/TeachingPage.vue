@@ -72,7 +72,7 @@ async function loadGroups(preferred) {
     const next =
       result.items.find(
         (group) => group.id === (preferred || active.value?.id),
-      ) || result.items[0];
+      ) || (preferred ? null : result.items[0]);
     await chooseGroup(next || null);
   } catch (failure) {
     if (ticket === groupSequence) error.value = failure.message;
@@ -167,8 +167,10 @@ function edit(group = null) {
 }
 async function saved(group) {
   editorOpen.value = false;
-  groupKeyword.value = "";
-  groupPage.value = 1;
+  if (!editing.value) {
+    groupKeyword.value = "";
+    groupPage.value = 1;
+  }
   try {
     await Promise.all([refreshStats(), loadGroups(group.id)]);
   } catch (failure) {
@@ -298,6 +300,14 @@ onUnmounted(() => {
           </svg>
           <span>我的教学组</span>
         </div>
+        <RouterLink class="teacher-case-nav" to="/teacher/case-library"
+          >⊞ 案例管理</RouterLink
+        >
+        <RouterLink class="teacher-case-nav" to="/teacher/exams"
+          >▤ 考试管理</RouterLink
+        ><RouterLink class="teacher-case-nav" to="/teacher/results"
+          >▥ 成绩统计</RouterLink
+        >
       </aside>
       <main class="teacher-main">
         <div class="teacher-breadcrumb">⌂ 教师工作台 / 我的教学组</div>
@@ -350,7 +360,11 @@ onUnmounted(() => {
             ></span>
           </div>
           <div class="stat-card">
-            <GroupIcon icon-key="users" />
+            <img
+              class="group-icon"
+              src="../../../assets/current-students.svg"
+              alt=""
+            />
             <div>
               <span>当前组学员</span
               ><strong>{{ active?.studentCount || 0 }}</strong>
@@ -364,10 +378,9 @@ onUnmounted(() => {
                 stroke-width="1.6"
                 aria-hidden="true"
               >
-                <circle cx="16" cy="10" r="5" />
-                <path
-                  d="M7 28v-4a9 9 0 0 1 18 0v4M5 8a4 4 0 0 0 0 8m22-8a4 4 0 0 1 0 8M2 26v-4a6 6 0 0 1 3-5m25 9v-4a6 6 0 0 0-3-5"
-                /></svg
+                <rect x="4" y="7" width="24" height="19" rx="3" />
+                <circle cx="12" cy="14" r="2.6" />
+                <path d="M7.5 22a4.5 4.5 0 0 1 9 0M20 13h4m-4 5h4" /></svg
             ></span>
           </div>
         </div>
@@ -633,3 +646,20 @@ onUnmounted(() => {
     />
   </div>
 </template>
+
+<style scoped>
+.teacher-case-nav {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #dce3f4;
+  text-decoration: none;
+  font-size: 16px;
+}
+.teacher-case-nav:hover {
+  background: #ffffff10;
+}
+</style>

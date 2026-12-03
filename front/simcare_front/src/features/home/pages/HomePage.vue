@@ -126,7 +126,9 @@ async function submit() {
         captchaId: captcha.value.captchaId,
         captchaCode: form.captchaCode,
       });
-      if (currentUser.value?.permissionId === 200)
+      if (currentUser.value?.permissionId === 100)
+        await router.replace("/student");
+      else if (currentUser.value?.permissionId === 200)
         await router.push("/teacher/cases");
       else if (currentUser.value?.permissionId === 300)
         await router.replace("/admin/reviews");

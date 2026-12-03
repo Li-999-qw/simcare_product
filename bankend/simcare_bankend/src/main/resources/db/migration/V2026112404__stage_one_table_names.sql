@@ -1,0 +1,9 @@
+RENAME TABLE
+ practice_history TO practice_stage_one_history,
+ practice_examination TO practice_stage_one_examination,
+ practice_auxiliary TO practice_stage_one_auxiliary,
+ practice_diagnosis TO practice_stage_one_diagnosis,
+ practice_orders TO practice_stage_one_orders,
+ practice_dialogue TO practice_stage_one_dialogue,
+ practice_score_job TO practice_stage_one_score_job,
+ practice_score_result TO practice_stage_one_score_result;

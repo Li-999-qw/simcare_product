@@ -1,9 +1,32 @@
 import { ref } from "vue";
 
-let token = "";
+const SESSION_KEY = "simcare.auth.token";
+function storedToken() {
+  try {
+    return globalThis.localStorage.getItem(SESSION_KEY) || globalThis.sessionStorage.getItem(SESSION_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+function persistToken(value) {
+  try {
+    if (value) {
+      globalThis.localStorage.setItem(SESSION_KEY, value);
+      globalThis.sessionStorage.setItem(SESSION_KEY, value);
+    } else {
+      if (globalThis.localStorage.getItem(SESSION_KEY) === token) globalThis.localStorage.removeItem(SESSION_KEY);
+      globalThis.sessionStorage.removeItem(SESSION_KEY);
+    }
+  } catch {
+    /* Restricted browser storage falls back to the current in-memory session. */
+  }
+}
+let token = storedToken();
+let restoration = null;
 export const currentUser = ref(null);
 
 export function clearSession() {
+  persistToken("");
   token = "";
   currentUser.value = null;
 }
@@ -12,9 +35,13 @@ export function request(path, options) {
   return apiRequest("/auth" + path, options);
 }
 
-export async function apiRequest(path, { body, signal, method } = {}) {
+export async function apiRequest(
+  path,
+  { body, signal, method, timeoutMs = 20000 } = {},
+) {
+  const requestToken = token;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const abort = () => controller.abort();
   signal?.addEventListener("abort", abort, { once: true });
   if (signal?.aborted) controller.abort();
@@ -23,7 +50,7 @@ export async function apiRequest(path, { body, signal, method } = {}) {
       method: method || (body === undefined ? "GET" : "POST"),
       headers: {
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-        ...(token ? { Authorization: "Bearer " + token } : {}),
+        ...(requestToken ? { Authorization: "Bearer " + requestToken } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
@@ -31,8 +58,12 @@ export async function apiRequest(path, { body, signal, method } = {}) {
     });
     const result = await response.json();
     if (!response.ok) {
-      if (response.status === 401 && token) clearSession();
-      throw new Error(result.message || "服务暂时不可用，请稍后重试");
+      if (response.status === 401 && requestToken && requestToken === token)
+        clearSession();
+      const error = new Error(result.message || "服务暂时不可用，请稍后重试");
+      error.status = response.status;
+      error.code = result.code;
+      throw error;
     }
     return result.data;
   } catch (error) {
@@ -52,10 +83,26 @@ export async function apiRequest(path, { body, signal, method } = {}) {
 export async function login(input) {
   const result = await request("/login", { body: input });
   token = result.token;
+  persistToken(token);
   currentUser.value = result.user;
 }
 
 export async function logout() {
+  const logoutToken = token;
   await request("/logout", { body: {} });
-  clearSession();
+  if (token === logoutToken) clearSession();
+}
+
+export async function restoreSession() {
+  if (!token || currentUser.value) return;
+  if (restoration) return restoration;
+  const restoringToken = token;
+  restoration = request("/me")
+    .then((user) => {
+      if (token === restoringToken) currentUser.value = user;
+    })
+    .finally(() => {
+      restoration = null;
+    });
+  return restoration;
 }

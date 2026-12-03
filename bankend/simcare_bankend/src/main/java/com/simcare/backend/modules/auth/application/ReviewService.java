@@ -1,4 +1,5 @@
 package com.simcare.backend.modules.auth.application;
+import com.simcare.backend.platform.time.BeijingTime;
 import com.simcare.backend.modules.auth.entity.User;
 import com.simcare.backend.platform.web.ApiException;
 import java.util.*;
@@ -31,7 +32,7 @@ public class ReviewService {
                 row.put("major",rs.getString("major")); row.put("note",rs.getString("note"));
                 String phone=rs.getString("phone");
                 row.put("phone",phone==null || phone.isEmpty()?null:phone.length()<7?"****":phone.substring(0,3)+"****"+phone.substring(phone.length()-4));
-                row.put("created",rs.getTimestamp("create_time").toInstant().toString());
+                row.put("created",BeijingTime.toInstant(rs.getObject("create_time",java.time.LocalDateTime.class)));
                 return row;
             },status,pattern,pattern,pattern,size,(page-1L)*size));
         return result;
@@ -39,7 +40,7 @@ public class ReviewService {
     public void decide(User actor,long id,String status) {
         requireAdmin(actor);
         if (!"APPROVED".equals(status) && !"REJECTED".equals(status)) throw new ApiException(400,"INVALID_DECISION","审核决定无效");
-        int changed=jdbc.update("UPDATE sys_user SET review_status=?,reviewed_by=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=? AND permission_id=200 AND review_status='PENDING' AND is_delete=0",status,actor.id,id);
+        int changed=jdbc.update("UPDATE sys_user SET update_time=?,review_status=?,reviewed_by=?,reviewed_at=? WHERE id=? AND permission_id=200 AND review_status='PENDING' AND is_delete=0",BeijingTime.now(),status,actor.id,BeijingTime.now(),id);
         if(changed!=1) throw new ApiException(409,"REVIEW_CONFLICT","该申请已处理或不存在");
     }
 }

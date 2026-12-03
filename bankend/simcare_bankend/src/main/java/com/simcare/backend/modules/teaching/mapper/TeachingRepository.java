@@ -1,10 +1,10 @@
 package com.simcare.backend.modules.teaching.mapper;
 
+import com.simcare.backend.platform.time.BeijingTime;
 import com.simcare.backend.modules.teaching.dto.GroupRequest;
 import com.simcare.backend.modules.teaching.vo.*;
 import com.simcare.backend.platform.web.ApiException;
 import java.security.SecureRandom;
-import java.sql.Timestamp;
 import java.util.*;
 import org.springframework.jdbc.core.*;
 import org.springframework.stereotype.Repository;
@@ -23,7 +23,7 @@ public class TeachingRepository {
         group.note = rs.getString("note");
         group.iconKey = rs.getString("icon_key");
         group.iconImage = rs.getString("icon_image");
-        group.createdAt = rs.getTimestamp("create_time").toInstant().toString();
+        group.createdAt = BeijingTime.toInstant(rs.getObject("create_time",java.time.LocalDateTime.class));
         group.studentCount = rs.getLong("student_count");
         return group;
     };
@@ -35,8 +35,8 @@ public class TeachingRepository {
         user.studyId = rs.getString("study_id");
         user.major = rs.getString("major");
         user.joined = rs.getBoolean("joined");
-        Timestamp joinedAt = rs.getTimestamp("joined_at");
-        user.joinedAt = joinedAt == null ? null : joinedAt.toInstant().toString();
+        java.time.LocalDateTime joinedAt = rs.getObject("joined_at",java.time.LocalDateTime.class);
+        user.joinedAt = BeijingTime.toInstant(joinedAt);
         return user;
     };
     private static final String GROUP_SELECT = "SELECT g.id, g.teaching_group_name, g.note, g.icon_key, g.icon_image, g.create_time, t.nick_name teacher_name, "
@@ -73,19 +73,19 @@ public class TeachingRepository {
 
     public long create(long teacher, GroupRequest request, String image) {
         long id = random.nextLong() & Long.MAX_VALUE;
-        jdbc.update("INSERT INTO teaching_group(id,teaching_group_name,teaching_group_user_id,note,icon_key,icon_image) VALUES(?,?,?,?,?,?)",
+        jdbc.update("INSERT INTO teaching_group(create_time,update_time,id,teaching_group_name,teaching_group_user_id,note,icon_key,icon_image) VALUES(?,?,?,?,?,?,?,?)", BeijingTime.now(), BeijingTime.now(),
             id, request.name.trim(), teacher, request.note, request.iconKey, image);
         return id;
     }
 
     public void update(long teacher, long groupId, GroupRequest request, String image) {
-        jdbc.update("UPDATE teaching_group SET teaching_group_name=?,note=?,icon_key=?,icon_image=? WHERE id=? AND teaching_group_user_id=? AND is_delete=0",
+        jdbc.update("UPDATE teaching_group SET update_time=?,teaching_group_name=?,note=?,icon_key=?,icon_image=? WHERE id=? AND teaching_group_user_id=? AND is_delete=0",BeijingTime.now(),
             request.name.trim(), request.note, request.iconKey, image, groupId, teacher);
     }
 
     public void delete(long teacher, long groupId) {
-        jdbc.update("UPDATE teaching_group_student SET is_delete=1 WHERE teaching_group_id=? AND is_delete=0", groupId);
-        jdbc.update("UPDATE teaching_group SET is_delete=1 WHERE id=? AND teaching_group_user_id=?", groupId, teacher);
+        jdbc.update("UPDATE teaching_group_student SET update_time=?,is_delete=1 WHERE teaching_group_id=? AND is_delete=0",BeijingTime.now(), groupId);
+        jdbc.update("UPDATE teaching_group SET update_time=?,is_delete=1 WHERE id=? AND teaching_group_user_id=?",BeijingTime.now(), groupId, teacher);
     }
 
     public PageResult<StudentView> students(long groupId, boolean membersOnly, String name, String studyId,
@@ -112,15 +112,15 @@ public class TeachingRepository {
     public void add(long groupId, long studentId) {
         List<Long> existing = jdbc.queryForList("SELECT id FROM teaching_group_student WHERE teaching_group_id=? AND student_id=?", Long.class, groupId, studentId);
         if (existing.isEmpty()) {
-            jdbc.update("INSERT INTO teaching_group_student(id,teaching_group_id,student_id) VALUES(?,?,?)",
+            jdbc.update("INSERT INTO teaching_group_student(create_time,update_time,id,teaching_group_id,student_id) VALUES(?,?,?,?,?)", BeijingTime.now(), BeijingTime.now(),
                 random.nextLong() & Long.MAX_VALUE, groupId, studentId);
         } else {
-            jdbc.update("UPDATE teaching_group_student SET is_delete=0,create_time=CURRENT_TIMESTAMP WHERE id=? AND is_delete=1", existing.get(0));
+            jdbc.update("UPDATE teaching_group_student SET update_time=?,is_delete=0,create_time=? WHERE id=? AND is_delete=1",BeijingTime.now(), BeijingTime.now(), existing.get(0));
         }
     }
 
     public void remove(long groupId, long studentId) {
-        jdbc.update("UPDATE teaching_group_student SET is_delete=1 WHERE teaching_group_id=? AND student_id=? AND is_delete=0", groupId, studentId);
+        jdbc.update("UPDATE teaching_group_student SET update_time=?,is_delete=1 WHERE teaching_group_id=? AND student_id=? AND is_delete=0",BeijingTime.now(), groupId, studentId);
     }
 
     private String like(String value) {

@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS exam_attempt (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ exam_id BIGINT NOT NULL,
+ student_id BIGINT NOT NULL,
+ case_id BIGINT NOT NULL,
+ case_owner_id BIGINT NOT NULL,
+ practice_id BIGINT NULL,
+ attempt_key VARCHAR(36) NOT NULL,
+ case_snapshot LONGTEXT NOT NULL,
+ started_at DATETIME NOT NULL,
+ deadline_at DATETIME NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'IN_PROGRESS',
+ create_user_id BIGINT NOT NULL,
+ is_delete TINYINT NOT NULL DEFAULT 0,
+ create_time DATETIME NOT NULL,
+ update_time DATETIME NOT NULL,
+ UNIQUE KEY uk_exam_student (exam_id,student_id),
+ UNIQUE KEY uk_exam_attempt_key (attempt_key),
+ KEY idx_exam_practice (practice_id),
+ KEY idx_exam_student (student_id,is_delete,exam_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,4 +1,5 @@
 target/
 application-local.properties
+/application.yml
 .idea/
 *.iml

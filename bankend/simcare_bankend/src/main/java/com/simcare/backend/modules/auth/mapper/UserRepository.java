@@ -1,4 +1,5 @@
 package com.simcare.backend.modules.auth.mapper;
+import com.simcare.backend.platform.time.BeijingTime;
 import java.security.SecureRandom;
 import java.util.List;
 import com.simcare.backend.modules.auth.entity.User;
@@ -37,7 +38,7 @@ public class UserRepository {
     public User insert(RegisterRequest input, String hash) {
         // Existing schema has externally assigned BIGINT IDs; retain that contract.
         long id = random.nextLong() & Long.MAX_VALUE;
-        jdbc.update("INSERT INTO sys_user (id, permission_id, username, password, nick_name, study_id, gender, phone, major, note, review_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        jdbc.update("INSERT INTO sys_user (create_time,update_time,id, permission_id, username, password, nick_name, study_id, gender, phone, major, note, review_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", BeijingTime.now(), BeijingTime.now(),
             id, input.permissionId, input.username.trim(), hash, input.nickName.trim(),
             optional(input.studyId), optional(input.gender), optional(input.phone), optional(input.major), optional(input.note), input.permissionId == 200 ? "PENDING" : "EXEMPT");
         return byId(id);

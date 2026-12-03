@@ -1,0 +1,1233 @@
+/* Case list shares the teacher dashboard's scale; authoring uses the supplied light layout. */
+.case-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 16px 0;
+}
+.case-stat-grid article {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 94px;
+  padding: 16px 28px;
+  border: 1px solid #304252;
+  border-radius: 8px;
+  background: linear-gradient(115deg, #1e2d3b, #13202d);
+  overflow: hidden;
+}
+.case-stat-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #623bdf, #292564);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 36px;
+}
+.case-stat-grid article:nth-child(2) .case-stat-icon {
+  background: linear-gradient(135deg, #008c8b, #0f424a);
+}
+.case-stat-grid article:nth-child(3) .case-stat-icon {
+  background: linear-gradient(135deg, #8f4eae, #37235b);
+}
+.case-stat-grid strong {
+  display: block;
+  font-size: 32px;
+  color: white;
+  line-height: 1.25;
+}
+.stat-watermark {
+  position: absolute;
+  right: 24px;
+  bottom: 10px;
+  font-size: 58px;
+  color: #56667c80;
+}
+.case-table-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 290px);
+  padding: 16px 12px;
+  background: linear-gradient(115deg, #1b2b38ee, #101e2bf5);
+  border: 1px solid #304252;
+  border-radius: 8px;
+}
+.case-search {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 16px 20px;
+}
+.case-search label {
+  white-space: nowrap;
+  color: #fff;
+  font-weight: 600;
+}
+.case-search input {
+  max-width: 430px;
+}
+.case-table-scroll {
+  overflow: auto;
+  flex: 1;
+}
+.case-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  table-layout: fixed;
+}
+.case-shell th {
+  background: #34304f;
+  color: #f3f5ff;
+  font-weight: 600;
+  text-align: left;
+  height: 46px;
+}
+.case-shell td,
+.case-shell th {
+  padding: 9px 12px;
+  border-bottom: 1px solid #42505b;
+}
+.case-shell td {
+  color: #e8edf6;
+  height: 75px;
+}
+.case-shell th:nth-child(1) {
+  width: 13%;
+}
+.case-shell th:nth-child(2) {
+  width: 18%;
+}
+.case-shell th:nth-child(3) {
+  width: 20%;
+}
+.case-shell th:nth-child(4),
+.case-shell th:nth-child(5) {
+  width: 11%;
+}
+.case-shell th:nth-child(6) {
+  width: 8%;
+}
+.case-shell th:nth-child(7) {
+  width: 19%;
+}
+.case-cover {
+  width: 145px;
+  max-width: 100%;
+  height: 62px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #29384b;
+}
+.case-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-image-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 50px;
+  color: #9faec5;
+  background: #d3deea22;
+  font-size: 32px;
+}
+.case-overview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+.case-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.case-shell .case-actions button {
+  border: 0;
+  background: none;
+  padding: 4px 2px;
+  font-size: 14px;
+  color: #c99dff;
+  white-space: nowrap;
+}
+.case-shell .case-actions button:nth-child(2) {
+  color: #16e5df;
+}
+.case-shell .danger,
+.case-author .danger {
+  color: #f77866;
+}
+.case-shell .publication-switch {
+  padding: 3px;
+  width: 56px;
+  height: 28px;
+  border-radius: 20px;
+  background: #526078;
+  border: 0;
+  display: block;
+  margin-bottom: 4px;
+}
+.publication-switch i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.case-shell .publication-switch.on {
+  background: linear-gradient(90deg, #7942ed, #b87fff);
+}
+.publication-switch.on i {
+  transform: translateX(28px);
+}
+.case-shell td small {
+  display: block;
+}
+.case-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 10px 4px;
+  gap: 12px;
+}
+.case-pagination > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+.case-shell .case-pagination select {
+  width: 110px;
+}
+.case-empty {
+  padding: 80px 20px;
+  text-align: center;
+  color: #a3b4ca;
+}
+.case-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #07132695;
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+.case-confirm,
+.author-confirm {
+  width: min(560px, 100%);
+  border: 1px solid #607086;
+  border-radius: 18px;
+  padding: 30px;
+  background: #182739;
+  color: #eaf1fc;
+  box-shadow: 0 24px 80px #0005;
+}
+.case-confirm footer,
+.author-confirm footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 28px;
+}
+.case-error {
+  color: #c33c44 !important;
+  background: #fff0f0;
+  border: 1px solid #e5aaaa;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.case-notice {
+  color: #146954;
+  background: #e0f7eb;
+  padding: 12px;
+  border-radius: 7px;
+}
+.case-author {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 45% 10%, #fafcff, #e8f1ff 75%);
+  color: #132546;
+  font:
+    15px/1.5 "Microsoft YaHei",
+    "Segoe UI",
+    sans-serif;
+}
+.case-author * {
+  box-sizing: border-box;
+}
+.case-author h1,
+.case-author h2,
+.case-author h3 {
+  margin: 0 0 14px;
+  color: #0e2445;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.case-author h1 {
+  font-size: 23px;
+}
+.case-author h2 {
+  font-size: 19px;
+}
+.case-author h3 {
+  font-size: 18px;
+}
+.author-banner {
+  height: 60px;
+  background:
+    linear-gradient(90deg, #0c2948 45%, #0d2c48aa),
+    url("../../assets/huaxi-hospital.jpg") right 44% / auto 350% no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 10px 2.5vw;
+  gap: 24px;
+}
+.author-banner strong {
+  display: block;
+  font-size: 19px;
+}
+.author-banner small {
+  display: block;
+  font-size: 11px;
+}
+.author-banner-title {
+  border-left: 1px solid #a8bfd7;
+  padding-left: 24px;
+}
+.author-banner > span {
+  margin-left: auto;
+  border: 1px solid #b5cde3;
+  padding: 5px 14px;
+  border-radius: 7px;
+}
+.author-main {
+  padding: 0 1.7vw 16px;
+}
+.author-breadcrumb {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  min-height: 30px;
+  font-size: 13px;
+}
+.case-author a {
+  color: #153b58;
+  text-decoration: none;
+}
+.author-panel {
+  border: 1px solid #d7e4fa;
+  border-radius: 12px;
+  background: #ffffffb8;
+  padding: 20px;
+  box-shadow: 0 3px 8px #264c8210;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.author-step-header {
+  padding: 10px 18px;
+}
+.author-step-header h1 small,
+.author-section-heading h2 small {
+  display: inline-block;
+  font-size: 14px;
+  color: #067f86;
+  background: #ddf5f5;
+  border-radius: 20px;
+  padding: 5px 12px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+.author-stepper {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px;
+  border: 1px solid #e0e7fa;
+  border-radius: 12px;
+  background: #f1f6ff88;
+}
+.case-author button {
+  font: inherit;
+  color: #12304c;
+  border: 1px solid #c9d9f0;
+  border-radius: 7px;
+  padding: 8px 18px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.case-author button:hover {
+  background: #e9f6f7;
+  border-color: #3da4b4;
+}
+.case-author button:focus-visible,
+.case-author a:focus-visible {
+  outline: 2px solid #087c91;
+  outline-offset: 3px;
+}
+.case-author button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.case-author .author-stepper button {
+  border: 0;
+  background: transparent;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.author-stepper button span {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#fff, #d8e4f4);
+}
+.case-author .author-stepper .active {
+  background: linear-gradient(100deg, #daf7f0, #bce6e1);
+  color: #06424c;
+}
+.author-stepper .active span {
+  background: linear-gradient(#14b5bd, #006070);
+  color: #fff;
+}
+.author-stepper .done span {
+  color: #009447;
+  background: #dff5ee;
+}
+.author-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2.45fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.author-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+.case-author label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.case-author
+  input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.case-author textarea,
+.case-author select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  min-height: 0;
+  border: 1px solid #cedcf2;
+  border-radius: 7px;
+  background: #ffffffbb;
+  color: #112740;
+  font: inherit;
+  padding: 6px 11px;
+  margin-top: 5px;
+  box-shadow: inset 0 1px 2px #29436305;
+}
+.case-author textarea {
+  height: auto;
+  min-height: 52px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.case-author input:focus,
+.case-author textarea:focus,
+.case-author select:focus {
+  outline: 2px solid #90d3da;
+  border-color: #168e9a;
+}
+.case-author input[type="radio"],
+.case-author input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0 6px 0 0;
+  accent-color: #008c8a;
+  vertical-align: middle;
+}
+.case-author fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.case-author .type-options label,
+.case-author .inline {
+  display: inline-flex;
+  align-items: center;
+  margin: 8px 14px 8px 0;
+  font-weight: 400;
+}
+.case-author legend {
+  font-weight: 600;
+  padding: 0;
+}
+.case-author em {
+  color: #d4263f;
+  font-style: normal;
+}
+.case-author small,
+.muted {
+  color: #6d829b;
+  font-size: 13px;
+}
+.goal-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.case-author .goal-chips button,
+.goal-chips span {
+  background: #e2f7f0;
+  color: #076552;
+  border: 0;
+  border-radius: 9px;
+  padding: 5px 12px;
+  font-size: 14px;
+}
+.author-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.author-actions.end {
+  justify-content: flex-end;
+}
+.case-author .upload-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #007989;
+  border: 1px solid #7db7c1;
+  border-radius: 7px;
+  padding: 8px 16px;
+  margin: 0;
+  background: #fff;
+  font-weight: 600;
+  overflow: hidden;
+}
+.upload-control input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 0;
+}
+.image-preview {
+  height: 170px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e9f0fa;
+  border: 1px dashed #a8b8ef;
+  margin: 12px 0;
+}
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-upload {
+  text-align: center;
+}
+.image-upload > small {
+  display: block;
+  margin-top: 8px;
+}
+.author-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 2px 16px;
+}
+.author-footer > div {
+  display: flex;
+  gap: 16px;
+}
+.case-author .save-button {
+  background: linear-gradient(110deg, #c31049, #96162b);
+  border-color: #a81539;
+  color: #fff;
+  min-width: 170px;
+  font-weight: 600;
+  padding: 11px 24px;
+}
+.case-author .save-button:hover {
+  background: linear-gradient(110deg, #ab123f, #801326);
+  color: #fff;
+}
+.case-author .teal-button {
+  background: linear-gradient(#0bb2bf, #007785);
+  color: #fff;
+  border-color: #008a94;
+}
+.patient-identity {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px;
+  background: #f1f5fc55;
+  border: 1px solid #e1e8f7;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.patient-identity .image-preview {
+  height: 130px;
+  margin-top: 0;
+}
+.patient-identity .image-upload small {
+  display: none;
+}
+.patient-identity .upload-control {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.patient-fields {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+.history-row {
+  display: grid !important;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px !important;
+}
+.patient-summary h3 {
+  margin-top: 16px;
+}
+.case-author hr {
+  border: 0;
+  border-top: 1px solid #dce6f5;
+  margin: 16px 0;
+}
+.case-author summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.body-layout {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+.body-layout nav button {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  text-align: left;
+  min-height: 54px;
+  border: 0;
+  background: #f0f5fa;
+}
+.case-author .active {
+  background: #dff3f7;
+  border-color: #24a5b6;
+  color: #08738b;
+}
+.body-section {
+  border: 1px solid #e6edf8;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.body-section label {
+  background: #eaf7fa;
+  border: 1px solid #c4e5ef;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: 400;
+  color: #4a6677;
+}
+.scene-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 18%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.scene-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-author .scene-nav button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #f4f7fc;
+  border-color: #dde6f5;
+  font-weight: 600;
+  min-height: 44px;
+}
+.case-author .scene-nav .active {
+  background: #d9f1f5;
+  border-left: 4px solid #00a4b4;
+}
+.scene-nav button small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.scene-nav button span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #dbe6f4;
+  display: grid;
+  place-items: center;
+}
+.stage-tag {
+  font-size: 14px;
+  color: #fff;
+  background: #008d9e;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.scene-editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 16px;
+}
+.scene-editor-grid > section {
+  background: #f1f5fc88;
+  padding: 14px;
+  border: 1px solid #e2e9f7;
+  border-radius: 12px;
+  min-width: 0;
+}
+.scene-visual,
+.scene-settings,
+.scene-dialogue {
+  display: flex;
+  flex-direction: column;
+}
+.scene-visual .image-upload {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.scene-settings .scene-condition,
+.scene-dialogue > label:last-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+.scene-settings .scene-condition textarea {
+  flex: 1;
+  height: 134px;
+  min-height: 134px;
+}
+.scene-dialogue textarea {
+  height: 64px;
+}
+.scene-dialogue > label:last-child textarea {
+  flex: 1;
+}
+.score-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 20%) minmax(0, 1fr);
+  gap: 16px;
+}
+.score-check strong {
+  font-size: 34px;
+  color: #8b4e05;
+}
+.case-author progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #00a8af;
+  display: block;
+  margin: 12px 0;
+}
+.author-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.author-section-heading h2 {
+  margin: 0;
+}
+.author-section-heading .author-actions {
+  margin: 0;
+}
+.score-top-fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.55fr;
+  gap: 16px;
+}
+.score-conditions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.score-conditions label {
+  padding: 10px;
+  border: 1px solid #b9dfd5;
+  border-top: 2px solid #44b779;
+  border-radius: 9px;
+  background: #f4faf7;
+}
+.score-conditions label:nth-child(2) {
+  border-color: #9dc1ff;
+  background: #f4f8ff;
+}
+.score-conditions label:nth-child(3) {
+  border-color: #f5b5b5;
+  background: #fff7f7;
+}
+.author-table-scroll {
+  overflow: auto;
+}
+.case-author table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.case-author td,
+.case-author th {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e2eaf4;
+  overflow-wrap: anywhere;
+}
+.case-author th {
+  background: #e8f0f7;
+}
+.case-author td:nth-child(4) {
+  width: 35%;
+}
+.case-author td button {
+  padding: 5px 8px;
+  font-size: 12px;
+  margin: 2px;
+}
+.case-author tr.selected {
+  background: #e5f8f7;
+}
+.author-empty {
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+  color: #8495ac;
+}
+.summary-card {
+  border: 1px solid #dbe6fb;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 12px 0;
+  background: #f9fbff;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.summary-patient {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.summary-patient img,
+.summary-patient .case-image-placeholder {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.summary-flow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.summary-flow > span {
+  padding: 14px;
+  background: #e8f7f9;
+  border-radius: 24px;
+  color: #006e7e;
+}
+.summary-check p {
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f6;
+}
+.summary-check > strong {
+  font-size: 46px;
+  color: #00949d;
+}
+.summary-check > strong small {
+  font-size: 20px;
+}
+.case-author .author-confirm {
+  background: #f8fbff;
+  color: #1b3554;
+  border-color: #cbd9ec;
+  max-height: 90vh;
+  overflow: auto;
+}
+.import-preview {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #d7e4f4;
+  padding: 10px;
+  border-radius: 8px;
+}
+/* Compact authoring proportions follow the supplied desktop references. */
+.author-step-header h1 {
+  margin-bottom: 8px;
+}
+.case-author .author-stepper button {
+  padding: 6px 12px;
+}
+.author-stepper button span {
+  width: 28px;
+  height: 28px;
+}
+.author-banner .author-logo {
+  transform: scale(0.88);
+  transform-origin: left center;
+  margin-right: -14px;
+}
+.patient-fields > label:last-child {
+  grid-column: span 2;
+}
+.patient-fields .inline {
+  margin: 7px 5px 0 0;
+  font-size: 13px;
+}
+.patient-fields input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  margin-right: 3px;
+}
+.patient-note {
+  display: grid !important;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.patient-note textarea,
+.history-row textarea {
+  margin-top: 0;
+  min-height: 44px;
+}
+.patient-summary {
+  background: linear-gradient(145deg, #fbfaff, #f0f3ff);
+}
+.patient-summary p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.info-columns > section > textarea {
+  margin-bottom: 12px;
+}
+.scene-editor-grid .image-preview {
+  height: auto;
+  aspect-ratio: 3 / 1;
+}
+.scene-editor-grid h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.case-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  vertical-align: -4px;
+  margin-right: 5px;
+  color: #278695;
+}
+.case-image-placeholder .case-icon {
+  width: 40px;
+  height: 40px;
+  color: #9aaec6;
+  margin: 0;
+}
+.author-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 8px;
+  background: #edf4fff2;
+  border-top: 1px solid #dce7f6;
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 1300px) and (min-width: 1101px) {
+  .patient-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .patient-fields > label:last-child {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1800px) {
+  .case-author {
+    font-size: 16px;
+  }
+  .author-main {
+    max-width: 1920px;
+    margin: auto;
+  }
+  .case-table-panel {
+    min-height: calc(100vh - 310px);
+  }
+}
+@media (max-width: 1100px) {
+  .author-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  }
+  .scene-layout,
+  .score-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .scene-editor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene-editor-grid > section:last-child {
+    grid-column: 1/-1;
+  }
+  .patient-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-fields > label:last-child {
+    grid-column: auto;
+  }
+  .case-stat-grid article {
+    padding: 12px;
+    gap: 12px;
+  }
+  .case-shell table {
+    min-width: 1050px;
+  }
+  .author-stepper {
+    gap: 0;
+  }
+  .case-author .author-stepper button {
+    gap: 5px;
+    font-size: 13px;
+    padding: 8px;
+  }
+  .author-banner strong {
+    font-size: 16px;
+  }
+  .author-banner-title {
+    padding-left: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .author-columns,
+  .scene-layout,
+  .score-layout {
+    grid-template-columns: 1fr;
+  }
+  .author-banner {
+    height: auto;
+    min-height: 64px;
+    gap: 12px;
+    padding: 10px;
+  }
+  .author-banner > div:first-child {
+    display: none;
+  }
+  .author-banner-title {
+    border: 0;
+    padding: 0;
+  }
+  .author-main {
+    padding: 0 10px;
+  }
+  .author-panel {
+    padding: 14px;
+  }
+  .author-stepper {
+    overflow: auto;
+  }
+  .case-author .author-stepper button {
+    flex: none;
+  }
+  .author-stepper button span {
+    width: 24px;
+    height: 24px;
+  }
+  .author-grid,
+  .scene-editor-grid,
+  .score-conditions,
+  .score-top-fields {
+    grid-template-columns: 1fr;
+  }
+  .patient-identity {
+    grid-template-columns: 1fr;
+  }
+  .patient-identity .image-upload {
+    max-width: 160px;
+  }
+  .patient-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-fields > label:last-child {
+    grid-column: auto;
+  }
+  .body-layout {
+    grid-template-columns: 1fr;
+  }
+  .body-layout nav {
+    display: flex;
+    overflow: auto;
+  }
+  .body-layout nav button {
+    min-width: 110px;
+  }
+  .author-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .author-footer {
+    align-items: flex-start;
+  }
+  .author-footer > div {
+    gap: 6px;
+  }
+  .case-author .save-button {
+    min-width: 0;
+    padding: 10px 14px;
+  }
+  .case-stat-grid {
+    gap: 8px;
+  }
+  .case-stat-icon {
+    display: none;
+  }
+  .stat-watermark {
+    display: none;
+  }
+  .case-stat-grid strong {
+    font-size: 26px;
+  }
+  .case-search {
+    padding: 0 0 16px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .case-search input {
+    flex: 1;
+  }
+  .case-pagination {
+    flex-wrap: wrap;
+  }
+  .author-confirm {
+    padding: 20px;
+  }
+  .patient-note {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .history-row {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+}
+
+.author-banner .author-logo {
+  flex: none;
+  width: 122px;
+  height: 53px;
+  background: url("../../assets/login-reference.png") -46px -16px/1019px 652px
+    no-repeat;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  margin: 0;
+}
+.author-banner > span:last-child {
+  margin-left: auto;
+}
+.author-banner small {
+  color: #d5e6f8;
+}
+.case-author .case-notice {
+  position: fixed;
+  right: 24px;
+  top: 75px;
+  z-index: 30;
+  max-width: 420px;
+  box-shadow: 0 6px 20px #18665c20;
+}
+.case-author label input,
+.case-author label textarea {
+  font-weight: 400;
+}
+@media (max-width: 760px) {
+  .author-banner .author-logo {
+    display: none;
+  }
+}
+
+.case-shell .page-heading {
+  margin-bottom: 12px;
+}
+.case-shell .case-stat-grid {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+.case-shell .case-table-panel {
+  flex: 1;
+  min-height: 400px;
+}
+.case-time span {
+  display: block;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+@media (min-width: 1100px) {
+  .case-shell .case-table-panel {
+    min-height: 0;
+  }
+  .case-shell .teacher-main {
+    padding-bottom: 44px;
+  }
+}
+
+.case-nav-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  object-fit: contain;
+}
+.scene-nav .active .case-nav-icon {
+  filter: brightness(0.8) saturate(2);
+}

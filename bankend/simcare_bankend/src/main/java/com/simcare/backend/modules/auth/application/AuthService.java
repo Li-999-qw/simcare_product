@@ -50,7 +50,7 @@ public class AuthService {
                 rejected ? "教师注册申请未通过审核" : "教师注册申请正在等待管理员审核");
         }
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("token", tokens.issue(user.id));
+        result.put("token", tokens.issue(user.id, user.passwordHash));
         result.put("expiresIn", tokens.ttl);
         result.put("user", new UserView(user));
         return result;

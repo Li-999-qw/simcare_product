@@ -8,7 +8,7 @@ spring:
   config:
     import: optional:file:./application-local.properties
   datasource:
-    url: ${SIMCARE_DB_URL:jdbc:mysql://172.19.126.208:3306/simcare_database?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&connectTimeout=5000&socketTimeout=30000}
+    url: ${SIMCARE_DB_URL:jdbc:mysql://172.19.126.82:3306/simcare_database?connectionTimeZone=%2B08:00&forceConnectionTimeZoneToSession=true&connectTimeout=5000&socketTimeout=30000}
     username: ${SIMCARE_DB_USERNAME:root}
     password: ${SIMCARE_DB_PASSWORD}
     hikari:
@@ -32,10 +32,22 @@ spring:
     init:
       mode: never
 simcare:
+  tencent-tts:
+    secret-id: ${SIMCARE_TENCENT_SECRET_ID:}
+    secret-key: ${SIMCARE_TENCENT_SECRET_KEY:}
+    # API 3.0 authenticates via SecretId/SecretKey; AppId is retained as account configuration.
+    app-id: ${SIMCARE_TENCENT_APP_ID:137413932}
+    male-voice: 501005
+    female-voice: 501004
+  qwen:
+    api-key: ${SIMCARE_QWEN_API_KEY:}
+    endpoint: ${SIMCARE_QWEN_ENDPOINT:https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions}
+    model: ${SIMCARE_QWEN_MODEL:qwen-plus}
+    timeout-ms: 45000
   jwt-secret: ${SIMCARE_JWT_SECRET}
   redis-prefix: simcare:local:auth
   captcha-seconds: 120
-  session-seconds: 7200
+  session-seconds: 0 # 0: 不按时间过期，重新登录替换旧会话
   captcha-per-minute: 30
   attempts-per-minute: 10
   initialize-admin: false

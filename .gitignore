@@ -1,1 +1,47 @@
 /docs/
+
+# Runtime uploads
+**/uploads/
+
+# Dependencies, builds and test output (at any depth)
+node_modules/
+dist/
+target/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vite/
+
+# Logs and Java crash reports
+*.log
+*.log.*
+hs_err_pid*
+replay_pid*
+
+# Local environment files; keep shareable examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.*.sample
+!.env.template
+!.env.*.template
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Python tooling used by helper scripts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local IDE and operating-system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
